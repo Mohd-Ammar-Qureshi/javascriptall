@@ -1,0 +1,17 @@
+console.log("Hello, World!");
+console.log("This is a simple JavaScript program.");
+console.log("It prints messages to the console.");
+console.log("Goodbye, World!");    
+console.log(45.654);
+console.log("47983");
+A = 10.54;
+console.log(A);
+console.log("End of the program.");
+let B = "JavaScript is fun!";
+console.log(B);
+a = 100;
+b = 200;
+console.log(a + b);
+console.log("Sum of a and b is: " + (a + b));
+console.log("Thank you for using this program.");
+console.log(typeof A);
