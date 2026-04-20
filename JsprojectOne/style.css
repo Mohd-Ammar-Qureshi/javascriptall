@@ -1,0 +1,20 @@
+
+h2{
+    text-align: center;
+}
+div{
+    text-align:center ;
+    padding: 10px;
+}
+.button{
+    color: rgb(32, 43, 39);
+    font-family: 16px Arial;
+    height: 50px;
+    width: 150px;
+    margin: 2px;
+    border: none;
+
+}
+.button:hover{
+    color: rgb(232, 242, 250);
+}

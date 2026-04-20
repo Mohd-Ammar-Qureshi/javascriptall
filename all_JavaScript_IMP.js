@@ -213,33 +213,3 @@ const score3 = 300;
 
 console.log(Array.of(score1, score2, score3)); //Creates an array from given values
 
-// Singleton <= With Constructer : Object literals => not Singleton
-//  Object literals
-const mySym = Symbol("Key1")
-const user = {
-  name: "Ammar",
-  age: 22,
-  [mySym]: "mykey1",
-  location: "Nagpur",
-  email: "ammar@example.com",
-  isLoggedIn: true,
-  lastLoginDays: ["Monday", "Friday"]
-};
-console.log(user.name); // Ammar
-console.log(user.isLoggedIn); // false
-console.log(user["email"]); // also we can get objeect property 
-console.log(user[mySym])
-
-user.email ="Ammar@gmail.com"
-// Object.freeze(user); //now i can't change user.email
-user.email ="Awais@gmail.com"
-console.log(user);
-
-user.greeting = function(){
-  console.log(`Hello Js user`)
-}
-user.greeting2 = function(){
-  console.log(`Hello Js user, ${this.name}`)
-}
-console.log(user.greeting());
-console.log(user.greeting2());
