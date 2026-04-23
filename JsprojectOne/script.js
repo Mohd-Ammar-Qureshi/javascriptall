@@ -2,7 +2,7 @@
 function createbutton(btnname, btnclass, btid) {
     const button = document.createElement('button');
     
-    button.textContent = btnname;      // text set
+    button.textContent = btnname;      // text set  
     button.className = btnclass;       // class set
     button.id = btid;                 // id set
     
@@ -10,7 +10,7 @@ function createbutton(btnname, btnclass, btid) {
     button.style.backgroundColor = `${btid}`
     
 }
-
+const creatbuttons = []
 createbutton('red','button','red');
 createbutton('green','button','green');
 createbutton('blue','button','blue');

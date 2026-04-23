@@ -1,0 +1,48 @@
+body{
+   display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background-color: #13181a;
+
+  
+}
+.main{
+  margin-top: 7px;
+  padding:5px 55px;
+  background: linear-gradient(80deg,#1ccaff,#4c49ff);
+  color: #242222;
+  border-radius: 8px;
+}
+
+.guessLabel{
+
+   font-size: 18px;
+    color:#222525;
+    font-weight: 600;
+}
+.guessField,.randomField{
+  border-radius: 8px;
+  border: none;
+  height: 24px;
+  margin-top: 10px
+}
+.resultParas{
+  
+  margin-top: 33px;
+}
+.submit
+{
+  padding: 10px 20px;
+  border: none;
+  background-color: #13181a;
+  /* background: linear-gradient(45deg,#4c49ff, #f36e9c); */
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 5px 0px;
+}
+.submit:hover{
+      background: linear-gradient(13deg,#6765d6, #ec7ba2);
+
+}

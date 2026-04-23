@@ -1,0 +1,36 @@
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0f172a; /* dark navy */
+  font-family: 'Courier New', monospace;
+}
+.h{
+  margin: 10px;
+  font-size: x-large;
+  color: #05050548;
+}
+.clock {
+  font-size: 35px;
+  color: #00ffcc;
+  background: #020617;
+  padding: 39px 60px;
+  border-radius: 20px;
+  box-shadow:
+    0 0 20px #00ffcc,
+    0 0 40px #00ffcc,
+    inset 0 0 20px #00ffcc4d;
+  letter-spacing: 4px;
+  text-align: center;
+}
+.start-button,.stop-button{
+  padding: 14px 20px;
+  border: none;
+  background: linear-gradient(25deg,#00ffcc,#00ffcc4d);
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 50px;    
+}
