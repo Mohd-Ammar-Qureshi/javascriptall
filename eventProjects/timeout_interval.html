@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{background-color: #1d1d1d;}
+        .timeout{
+            background-color: rgb(175, 175, 175);
+            padding: 20px;
+            width:40rem;
+        }
+        .interval{
+            background-color: rgb(252, 239, 239);
+            padding: 20px;
+            width:40rem;
+        }
+        button{
+            padding: 8px 30px;
+            margin: 10px;
+            border-radius: 4px;
+            border: none;
+            background-color: #1d1d1d;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="timeout">
+        <h1 class="first">javascript is very nice. if we study in deep
+        </h1>
+        <button class="stop">Stop</button>
+    </div>
+    <div class="interval">
+        <h1 class="second">javascript is very nice i am working on,<span class="span"></span>
+        </h1>
+        <button class="start-one">Start</button>
+        <button class="stop-one">Stop</button>
+    </div>
+    <div class="interval-second timeout">
+        <h1 class="third">Changeing color, start and stop</h1>
+        </h1>
+        <button class="start-two">Start</button>
+        <button class="stop-two">Stop</button>
+    </div>
+</body>
+    <script>
+        const changeText = function(){
+            document.querySelector('.first').innerHTML='Typescript is best '
+        }
+        const changeMe=setTimeout(changeText,2000)
+    
+        document.querySelector('.stop').addEventListener('click',function(e){
+                clearTimeout(changeMe)
+        })
+
+      
+       
+        const changeText2= function(){            
+            document.querySelector('.span').innerHTML=Date.now();
+        };
+        let interval=null;
+        document.querySelector('.start-one').addEventListener('click',function(){
+            if (!interval) {   // prevent multiple intervals
+            interval = setInterval(changeText2);
+            }
+        });
+        document.querySelector('.stop-one').addEventListener('click',function(){
+            clearInterval(interval);
+            interval = null;  // reset so it can start again properly
+        });
+        
+        const randomColor = function () {
+            const hex= '0123456789ABCDEF';
+            let color = '#';
+            for(let i = 0; i<6; i++){
+              color += hex[Math.floor(Math.random() * 16)]
+            }
+            return color;
+        };
+        
+        let startInterval = null;
+        const startChangingColor = function (){
+            if (!startInterval) {
+                startInterval=setInterval(changeBgcolor,1000)
+            }
+
+            function changeBgcolor(){
+                document.querySelector('.interval-second')
+                .style.backgroundColor = randomColor();
+        }
+         };
+
+         const stopChangingColor = function (){
+            clearInterval(startInterval)
+            startInterval=null;
+         };
+
+        document.querySelector('.start-two').addEventListener
+        ('click', startChangingColor);
+
+        document.querySelector('.stop-two').addEventListener
+        ('click', stopChangingColor);
+    </script>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Request</title>
+    <style>
+        body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1f1f1f, #2c2c2c);
+    color: #fff;
+}
+
+/* Main container */
+.main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Card styling */
+.userCard {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 25px;
+    width: 300px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover effect */
+.userCard:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.7);
+}
+/* Profile image */
+.userCard img {
+    border-radius: 50%;
+    border: 3px solid #fff;
+    margin-bottom: 15px;
+}
+
+/* Name */
+.userCard h2 {
+    margin: 10px 0;
+    font-size: 22px;
+}
+
+/* Info text */
+.userCard p {
+    margin: 5px 0;
+    font-size: 14px;
+    color: #ddd;
+}
+
+/* Link button */
+.userCard a {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 15px;
+    background: #4CAF50;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background 0.3s ease;
+}
+
+.userCard a:hover {
+    background: #45a049;
+}
+    </style>
+</head>
+<body>
+    <div class="main">
+        <div class="userCard"></div>
+    </div>
+</body>
+    <script>
+        const requestURL = 'https://api.github.com/users/Mohd-Ammar-Qureshi'
+        const xhr = new XMLHttpRequest();
+         xhr.onreadystatechange = function () {
+        // console.log(xhr.readyState); //give 1 state last 4
+        if (xhr.readyState === 4) {
+            const data = JSON.parse(this.response);
+            console.log(data);
+            const card = document.querySelector('.userCard');
+            card.innerHTML = `
+                <div style="padding:20px; text-align:center;">
+                    <p style="margin-bottom: 1rem;">${data.created_at}<p>
+                    <img src="${data.avatar_url}" width="150" style="border-radius:50%;">
+                    <h2>${data.name || data.login}</h2>
+                    <p>Followers: ${data.followers}</p>
+                    <p>Following: ${data.following}</p>
+                    <p>Public Repos: ${data.public_repos}</p>
+                    <a href="${data.html_url}" target="_blank">View Profile</a>
+                </div>
+            `;
+
+        }
+        }
+        xhr.open('GET', requestURL)
+        xhr.send()
+    </script>
+</html>

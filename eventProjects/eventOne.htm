@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UL List Fix</title>
+  <style>
+    body {
+      background-color: #222;
+      color: white;
+    }
+
+    li {
+      list-style: none;
+      margin: 15px 0;
+    }
+    img{
+        border-radius:50%;
+    }
+
+    a {
+      color: aliceblue;
+      text-decoration: none;
+      margin-left: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<ul id="list">
+
+  <li>
+    <img src="https://picsum.photos/300?random=1" width="200px" id="img_a91x">
+  </li>
+
+  <li>
+    <img src="https://picsum.photos/300?random=2" width="200px" id="img_b72q">
+  </li>
+
+  <li>
+    <img src="https://picsum.photos/300?random=3" width="200px" id="img_c63p">
+  </li>
+
+  <li>
+    <img src="https://picsum.photos/300?random=4" width="200px" id="img_d44m">
+  </li>
+
+  <li>
+    <img src="https://picsum.photos/300?random=5" width="200px" id="img_e88z">
+</li>
+
+</ul>
+<a href="https://www.google.com" id="link_x19z">Go to Google</a>
+
+</body>
+<!-- // onclick in html in small project is fine but we woring big project then we face problem -->
+ <!-- onclick in javascript its fine but less feature -->
+  <!-- in javascript we use addEventListener -->
+    <script>
+      // type, timestamp, stopPropagation, preventDefault, target, toElement, srcElement, currentTarget
+        // clientY, clientX, screenX, screenY, altKey, cltKey, fhiftKey, keyCode
+      
+      // document.getElementById('list').addEventListener('click', function(e){
+      //     console.log('parants (1)');
+      // },false) //if write true defualt(bubbling) event now capturing,
+      // //   false = chaild ---> parent  || true = parent ---> chaild
+      // document.getElementById('img_d44m').addEventListener('click', function(e){
+      //     console.log('chaild (2)');
+      //     e.stopPropagation();//parent addEventListene stop
+      // },false)
+      // document.getElementById('link_x19z').addEventListener('click', function(e){
+      //     console.log('Hello i am Google');
+      //     e.preventDefault();
+      // })
+
+      // document.addEventListener('keydown', function(e){
+      //   // const time = new Date(e.timeStamp)
+      //   // console.log(time);
+      //   // console.log(e.timeStamp/1000);// seconds
+      //   // console.log(e.toElement);//[mousemove]
+      //   // console.log(e.clientX+'X---Y'+e.clientY);
+      //   console.log(screenX,screenY);
+      //   console.log(e.keyCode);
+        
+      // })
+      document.querySelector(`#list`).addEventListener('click', function(e){
+        if (e.target.tagName === `IMG`) {
+          let removeIt = e.target.parentNode
+          removeIt.remove()
+        }
+      })
+      
+    </script>
+</html>
